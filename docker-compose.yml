@@ -11,10 +11,10 @@ services:
     volumes:
       - ./docker/localstack/init-aws.sh:/etc/localstack/init/ready.d/init-aws.sh:ro
     healthcheck:
-      test: ["CMD", "curl", "-sf", "http://localhost:4566/_localstack/health"]
+      test: ["CMD-SHELL", "curl -sf http://localhost:4566/_localstack/health >/dev/null && awslocal s3 ls s3://logitrack-inspection-manifests/shifts/initial-manifest.json >/dev/null && awslocal dynamodb scan --table-name LogiTrackPackages --select COUNT | grep -q '\"Count\": 3'"]
       interval: 5s
       timeout: 5s
-      retries: 20
+      retries: 24
 
   logitrack-web:
     build:
