@@ -19,7 +19,7 @@
 
 .brand__icon {
   font-size: 1.5rem;
-  color: #38bdf8;
+  color: #7dd3fc;
   flex-shrink: 0;
 }
 
@@ -33,8 +33,8 @@
 
 .brand__subtitle {
   display: block;
-  font-size: 0.75rem;
-  color: #64748b;
+  font-size: 0.78rem;
+  color: #cbd5e1;
 }
 
 .toolbar-actions {
@@ -49,29 +49,36 @@
   gap: 5px;
   padding: 6px 10px;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   --background: #1e293b;
-  --color: #94a3b8;
+  --color: #f1f5f9;
 }
 
 .cloud-pill--connected {
   --background: #064e3b;
-  --color: #6ee7b7;
+  --color: #a7f3d0;
+}
+
+.toolbar-btn {
+  --color: #7dd3fc;
+  --border-color: #38bdf8;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .priority-segment {
   background: #111c33;
-  border: 1px solid #263554;
+  border: 1px solid #334155;
   border-radius: 10px;
   padding: 3px;
 
   ion-segment-button {
-    --color: #94a3b8;
-    --color-checked: #061326;
+    --color: #cbd5e1;
+    --color-checked: #7dd3fc;
     --indicator-color: #38bdf8;
-    font-weight: 600;
-    min-height: 36px;
+    font-weight: 700;
+    min-height: 42px;
   }
 }
 
@@ -102,7 +109,7 @@
 
 .kpi-card {
   background: #111c33;
-  border: 1px solid #263554;
+  border: 1px solid #334155;
   border-radius: 10px;
   padding: 10px 12px;
   display: flex;
@@ -111,8 +118,8 @@
 }
 
 .kpi-card__label {
-  font-size: 0.78rem;
-  color: #64748b;
+  font-size: 0.82rem;
+  color: #cbd5e1;
   font-weight: 600;
 }
 
@@ -123,15 +130,15 @@
 }
 
 .kpi-card--transit {
-  border-top: 3px solid #f59e0b;
+  border-top: 3px solid #fde047;
 }
 
 .kpi-card--inspected {
-  border-top: 3px solid #10b981;
+  border-top: 3px solid #4ade80;
 }
 
 .kpi-card--rejected {
-  border-top: 3px solid #ef4444;
+  border-top: 3px solid #fca5a5;
 }
 
 .search-panel {
@@ -143,9 +150,9 @@
 .tracking-searchbar {
   --background: #111c33;
   --color: #f8fafc;
-  --placeholder-color: #94a3b8;
-  --icon-color: #38bdf8;
-  --clear-button-color: #cbd5e1;
+  --placeholder-color: #cbd5e1;
+  --icon-color: #7dd3fc;
+  --clear-button-color: #f8fafc;
   --border-radius: 10px;
   padding: 0;
 }
@@ -154,9 +161,15 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.85rem;
-  color: #94a3b8;
+  font-size: 0.875rem;
+  color: #cbd5e1;
   padding-inline: 2px;
+}
+
+.reset-filter-btn {
+  --color: #7dd3fc;
+  --border-color: #38bdf8;
+  min-height: 36px;
 }
 
 .package-list {
@@ -182,7 +195,7 @@
 
 .empty-state {
   background: #111c33;
-  border: 1px dashed #334155;
+  border: 1px dashed #475569;
   border-radius: 12px;
   padding: 28px 18px;
   text-align: center;
@@ -194,7 +207,7 @@
 
 .empty-state__icon {
   font-size: 2.4rem;
-  color: #38bdf8;
+  color: #7dd3fc;
 }
 
 .empty-state__title {
@@ -206,7 +219,14 @@
 
 .empty-state__desc {
   margin: 0 0 6px;
-  font-size: 0.9rem;
-  color: #94a3b8;
+  font-size: 0.92rem;
+  color: #cbd5e1;
   max-width: 360px;
+}
+
+.empty-reset-btn {
+  --background: #38bdf8;
+  --color: #061326;
+  min-height: 44px;
+  font-weight: 700;
 }

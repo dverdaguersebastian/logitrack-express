@@ -26,12 +26,13 @@
       </ion-badge>
 
       <ion-button
-        size="small"
         fill="outline"
         class="toolbar-btn"
+        aria-label="Exportar manifiesto JSON de paquetes"
+        title="Exportar manifiesto JSON"
         (click)="onExportManifest()"
       >
-        <ion-icon name="download-outline" slot="icon-only"></ion-icon>
+        <ion-icon name="download-outline" slot="icon-only" aria-hidden="true"></ion-icon>
       </ion-button>
     </div>
   </ion-toolbar>
@@ -39,6 +40,7 @@
   <ion-toolbar class="filter-toolbar">
     <ion-segment
       [value]="packageService.priorityFilter()"
+      aria-label="Filtrar paquetes por prioridad"
       (ionChange)="onPriorityChange($event)"
       class="priority-segment"
     >
@@ -63,8 +65,10 @@
     {{ packageService.liveAnnouncement() }}
   </div>
 
-  <div class="workspace-shell">
-    <section class="kpi-grid">
+  <main id="main-content" class="workspace-shell">
+    <h1 class="sr-only">Panel de Recepción, Inspección Técnica y Clasificación de Paquetes</h1>
+
+    <section class="kpi-grid" aria-label="Indicadores operativos de la cinta">
       <div class="kpi-card">
         <span class="kpi-card__label">Total cinta</span>
         <strong class="kpi-card__value">{{ packageService.metrics().total }}</strong>
@@ -83,9 +87,10 @@
       </div>
     </section>
 
-    <section class="search-panel">
+    <section class="search-panel" aria-label="Búsqueda en tiempo real de paquetes">
       <ion-searchbar
         placeholder="Buscar por código (ej. LTK-4821-ES) o hub..."
+        aria-label="Buscar paquetes por código de seguimiento o hub"
         [debounce]="150"
         [value]="packageService.searchQuery()"
         (ionInput)="onSearchInput($event)"
@@ -98,14 +103,19 @@
           <strong>{{ packageService.metrics().total }}</strong> bultos
         </span>
         @if (packageService.searchQuery() || packageService.priorityFilter() !== 'ALL') {
-          <ion-button fill="clear" size="small" (click)="packageService.resetFilters()">
+          <ion-button
+            fill="outline"
+            size="small"
+            class="reset-filter-btn"
+            (click)="packageService.resetFilters()"
+          >
             Limpiar filtros
           </ion-button>
         }
       </div>
     </section>
 
-    <ion-list lines="none" class="package-list">
+    <ion-list lines="none" class="package-list" aria-label="Listado de paquetes en cinta">
       @for (pkg of packageService.filteredPackages(); track pkg.id) {
         <ion-item-sliding #slidingItem class="package-sliding-item">
           <ion-item class="package-item">
@@ -131,18 +141,18 @@
           </ion-item-options>
         </ion-item-sliding>
       } @empty {
-        <div class="empty-state">
+        <div class="empty-state" role="status">
           <ion-icon name="search-outline" aria-hidden="true" class="empty-state__icon"></ion-icon>
           <p class="empty-state__title">Sin paquetes coincidentes en cinta</p>
           <p class="empty-state__desc">
             No se encontraron bultos para el código o filtro de prioridad seleccionado.
           </p>
-          <ion-button fill="solid" color="primary" (click)="packageService.resetFilters()">
+          <ion-button fill="solid" color="primary" class="empty-reset-btn" (click)="packageService.resetFilters()">
             <ion-icon name="refresh-outline" slot="start" aria-hidden="true"></ion-icon>
             Restablecer vista
           </ion-button>
         </div>
       }
     </ion-list>
-  </div>
+  </main>
 </ion-content>

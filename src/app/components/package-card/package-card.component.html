@@ -3,6 +3,7 @@
   [class.pkg-card--transit]="pkg.status === 'IN_TRANSIT'"
   [class.pkg-card--inspected]="pkg.status === 'INSPECTED'"
   [class.pkg-card--rejected]="pkg.status === 'REJECTED'"
+  [attr.aria-label]="'Paquete ' + pkg.trackingCode + ', prioridad ' + priorityLabel + ', estado ' + statusLabel"
 >
   <div class="pkg-card__header">
     <div class="pkg-card__code-wrap">
@@ -37,7 +38,7 @@
   </div>
 
   @if (pkg.priority === 'CRITICAL' && pkg.status === 'IN_TRANSIT') {
-    <div class="pkg-card__alert">
+    <div class="pkg-card__alert" role="note">
       <ion-icon name="warning-outline" aria-hidden="true"></ion-icon>
       <span>Prioridad crítica en cinta: requiere verificación inmediata.</span>
     </div>
@@ -45,21 +46,23 @@
 
   <div class="pkg-card__actions">
     <ion-button
-      size="small"
       fill="solid"
       class="action-btn action-btn--inspect"
+      [attr.aria-label]="'Marcar paquete ' + pkg.trackingCode + ' como inspeccionado'"
+      [attr.aria-pressed]="pkg.status === 'INSPECTED'"
       (click)="markInspected()"
     >
-      <ion-icon name="checkmark-circle-outline" slot="icon-only"></ion-icon>
+      <ion-icon name="checkmark-circle-outline" slot="icon-only" aria-hidden="true"></ion-icon>
     </ion-button>
 
     <ion-button
-      size="small"
       fill="solid"
       class="action-btn action-btn--reject"
+      [attr.aria-label]="'Marcar paquete ' + pkg.trackingCode + ' como rechazado'"
+      [attr.aria-pressed]="pkg.status === 'REJECTED'"
       (click)="markRejected()"
     >
-      <ion-icon name="close-circle-outline" slot="icon-only"></ion-icon>
+      <ion-icon name="close-circle-outline" slot="icon-only" aria-hidden="true"></ion-icon>
     </ion-button>
   </div>
 </article>

@@ -1,26 +1,26 @@
 .pkg-card {
   width: 100%;
   background: #111c33;
-  border: 1px solid #263554;
-  border-left: 5px solid #f59e0b;
+  border: 1px solid #334155;
+  border-left: 6px solid #fde047;
   border-radius: 10px;
-  padding: 12px 14px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   color: #f8fafc;
 }
 
 .pkg-card--transit {
-  border-left-color: #f59e0b;
+  border-left-color: #fde047;
 }
 
 .pkg-card--inspected {
-  border-left-color: #10b981;
+  border-left-color: #4ade80;
 }
 
 .pkg-card--rejected {
-  border-left-color: #ef4444;
+  border-left-color: #fca5a5;
 }
 
 .pkg-card__header {
@@ -38,13 +38,13 @@
 }
 
 .pkg-card__icon {
-  font-size: 1.15rem;
-  color: #38bdf8;
+  font-size: 1.25rem;
+  color: #7dd3fc;
 }
 
 .pkg-card__code {
   font-family: 'Cascadia Code', Consolas, monospace;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   color: #f8fafc;
@@ -57,83 +57,92 @@
 }
 
 .pkg-badge {
-  padding: 4px 9px;
+  padding: 5px 10px;
   border-radius: 6px;
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 800;
   letter-spacing: 0.04em;
-  --background: #64748b;
-  --color: #ffffff;
+  --background: #e2e8f0;
+  --color: #0f172a;
 }
 
-/* Pre-WCAG contrast deliberately imperfect for Lighthouse Task 4 before-audit */
 .pkg-badge--critical {
-  --background: #ef4444;
-  --color: #ffffff;
+  --background: #fecaca;
+  --color: #450a0a;
 }
 
 .pkg-badge--standard {
-  --background: #0284c7;
-  --color: #ffffff;
+  --background: #bae6fd;
+  --color: #082f49;
 }
 
 .pkg-badge--low {
-  --background: #64748b;
-  --color: #ffffff;
+  --background: #e2e8f0;
+  --color: #0f172a;
 }
 
 .pkg-badge--status-transit {
-  --background: #d97706;
-  --color: #ffffff;
+  --background: #fef08a;
+  --color: #0f172a;
 }
 
 .pkg-badge--status-inspected {
-  --background: #10b981;
-  --color: #ffffff;
+  --background: #bbf7d0;
+  --color: #052e16;
 }
 
 .pkg-badge--status-rejected {
-  --background: #dc2626;
-  --color: #ffffff;
+  --background: #fecaca;
+  --color: #450a0a;
 }
 
 .pkg-card__meta {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 18px;
-  font-size: 0.85rem;
-  color: #64748b;
+  font-size: 0.875rem;
+  color: #cbd5e1;
+
+  strong {
+    color: #f8fafc;
+  }
 }
 
 .pkg-card__alert {
   display: flex;
   align-items: center;
-  gap: 6px;
-  background: rgba(245, 158, 11, 0.14);
-  border: 1px solid rgba(245, 158, 11, 0.45);
-  color: #fde68a;
+  gap: 8px;
+  background: #1e293b;
+  border: 1px solid #fde047;
+  color: #fef08a;
   border-radius: 6px;
-  padding: 6px 10px;
-  font-size: 0.82rem;
+  padding: 8px 12px;
+  font-size: 0.85rem;
   font-weight: 600;
 }
 
 .pkg-card__actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 10px;
 }
 
 .action-btn {
-  --border-radius: 8px;
+  --border-radius: 10px;
+  min-width: 48px;
+  min-height: 48px;
+  margin: 0;
+  font-size: 1.2rem;
 }
 
 .action-btn--inspect {
-  --background: #10b981;
-  --color: #ffffff;
+  --background: #4ade80;
+  --color: #052e16;
+  --background-hover: #86efac;
 }
 
 .action-btn--reject {
-  --background: #ef4444;
-  --color: #ffffff;
+  --background: #fca5a5;
+  --color: #450a0a;
+  --background-hover: #fecaca;
 }
