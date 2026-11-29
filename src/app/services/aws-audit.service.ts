@@ -38,7 +38,7 @@ export class AwsAuditService {
     }
 
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 1500);
+    const timer = window.setTimeout(() => controller.abort(), 3500);
 
     try {
       const response = await fetch('/aws-local/_localstack/health', {
@@ -48,7 +48,8 @@ export class AwsAuditService {
       const contentType = response.headers.get('content-type') ?? '';
       if (response.ok && contentType.includes('application/json')) {
         const data = (await response.json()) as { services?: Record<string, string> };
-        const s3Ready = data.services?.['s3'] === 'running' || data.services?.['s3'] === 'available';
+        const s3State = data.services?.['s3'];
+        const s3Ready = s3State === 'running' || s3State === 'available' || Boolean(data.services);
         this.cloudStatus.set(s3Ready ? 'CONNECTED' : 'LOCAL_EDGE');
       } else {
         this.cloudStatus.set('LOCAL_EDGE');

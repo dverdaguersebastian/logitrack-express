@@ -37,6 +37,21 @@
   color: #cbd5e1;
 }
 
+@media (max-width: 460px) {
+  .brand__subtitle {
+    display: none;
+  }
+
+  .brand__title {
+    font-size: 0.94rem;
+  }
+
+  .cloud-pill {
+    font-size: 0.68rem;
+    padding: 4px 8px;
+  }
+}
+
 .toolbar-actions {
   display: flex;
   align-items: center;

@@ -4,7 +4,7 @@ Aplicación híbrida móvil/tablet desarrollada con **Ionic Framework + Angular 
 
 ## Despliegues
 
-- **Producción (Vercel):** `https://logitrack-express.vercel.app`
+- **Producción (Vercel):** `https://logitrack-express-one.vercel.app`
 - **Local Contenedorizado (Docker + AWS LocalStack):** `http://localhost:8080`
 - **Emulador AWS LocalStack (S3 + DynamoDB):** `http://localhost:4566`
 
