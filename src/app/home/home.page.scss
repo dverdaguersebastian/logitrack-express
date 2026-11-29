@@ -38,17 +38,33 @@
 }
 
 @media (max-width: 460px) {
+  .top-toolbar ion-title {
+    padding-inline: 4px;
+  }
+
+  .brand {
+    gap: 6px;
+  }
+
+  .brand__icon {
+    font-size: 1.2rem;
+  }
+
   .brand__subtitle {
     display: none;
   }
 
   .brand__title {
-    font-size: 0.94rem;
+    font-size: 0.86rem;
   }
 
   .cloud-pill {
-    font-size: 0.68rem;
-    padding: 4px 8px;
+    font-size: 0.64rem;
+    padding: 4px 7px;
+  }
+
+  .toolbar-actions {
+    gap: 4px;
   }
 }
 
