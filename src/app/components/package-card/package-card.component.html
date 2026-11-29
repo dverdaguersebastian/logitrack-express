@@ -1,0 +1,65 @@
+<article
+  class="pkg-card"
+  [class.pkg-card--transit]="pkg.status === 'IN_TRANSIT'"
+  [class.pkg-card--inspected]="pkg.status === 'INSPECTED'"
+  [class.pkg-card--rejected]="pkg.status === 'REJECTED'"
+>
+  <div class="pkg-card__header">
+    <div class="pkg-card__code-wrap">
+      <ion-icon name="cube-outline" aria-hidden="true" class="pkg-card__icon"></ion-icon>
+      <span class="pkg-card__code">{{ pkg.trackingCode }}</span>
+    </div>
+
+    <div class="pkg-card__badges">
+      <ion-badge
+        class="pkg-badge"
+        [class.pkg-badge--critical]="pkg.priority === 'CRITICAL'"
+        [class.pkg-badge--standard]="pkg.priority === 'STANDARD'"
+        [class.pkg-badge--low]="pkg.priority === 'LOW'"
+      >
+        {{ priorityLabel }}
+      </ion-badge>
+      <ion-badge
+        class="pkg-badge"
+        [class.pkg-badge--status-transit]="pkg.status === 'IN_TRANSIT'"
+        [class.pkg-badge--status-inspected]="pkg.status === 'INSPECTED'"
+        [class.pkg-badge--status-rejected]="pkg.status === 'REJECTED'"
+      >
+        {{ statusLabel }}
+      </ion-badge>
+    </div>
+  </div>
+
+  <div class="pkg-card__meta">
+    <span><strong>Hub:</strong> {{ pkg.destinationHub }}</span>
+    <span><strong>Peso:</strong> {{ pkg.weightKg.toFixed(2) }} kg</span>
+    <span><strong>Registro:</strong> {{ pkg.timestamp | date: 'HH:mm:ss' }}</span>
+  </div>
+
+  @if (pkg.priority === 'CRITICAL' && pkg.status === 'IN_TRANSIT') {
+    <div class="pkg-card__alert">
+      <ion-icon name="warning-outline" aria-hidden="true"></ion-icon>
+      <span>Prioridad crítica en cinta: requiere verificación inmediata.</span>
+    </div>
+  }
+
+  <div class="pkg-card__actions">
+    <ion-button
+      size="small"
+      fill="solid"
+      class="action-btn action-btn--inspect"
+      (click)="markInspected()"
+    >
+      <ion-icon name="checkmark-circle-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+
+    <ion-button
+      size="small"
+      fill="solid"
+      class="action-btn action-btn--reject"
+      (click)="markRejected()"
+    >
+      <ion-icon name="close-circle-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+  </div>
+</article>

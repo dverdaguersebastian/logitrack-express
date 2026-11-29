@@ -1,0 +1,148 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="top-toolbar">
+    <ion-title>
+      <div class="brand">
+        <ion-icon name="layers-outline" aria-hidden="true" class="brand__icon"></ion-icon>
+        <div>
+          <span class="brand__title">LogiTrack Express</span>
+          <span class="brand__subtitle">Estación de Inspección en Cinta</span>
+        </div>
+      </div>
+    </ion-title>
+
+    <div slot="end" class="toolbar-actions">
+      <ion-badge
+        class="cloud-pill"
+        [class.cloud-pill--connected]="awsAudit.cloudStatus() === 'CONNECTED'"
+      >
+        <ion-icon name="cloud-done-outline" aria-hidden="true"></ion-icon>
+        <span>
+          @if (awsAudit.cloudStatus() === 'CONNECTED') {
+            AWS LocalStack S3 ({{ awsAudit.syncedEventsCount() }})
+          } @else {
+            Modo Edge Local
+          }
+        </span>
+      </ion-badge>
+
+      <ion-button
+        size="small"
+        fill="outline"
+        class="toolbar-btn"
+        (click)="onExportManifest()"
+      >
+        <ion-icon name="download-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-toolbar>
+
+  <ion-toolbar class="filter-toolbar">
+    <ion-segment
+      [value]="packageService.priorityFilter()"
+      (ionChange)="onPriorityChange($event)"
+      class="priority-segment"
+    >
+      <ion-segment-button value="ALL">
+        <ion-label>Todas</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="CRITICAL">
+        <ion-label>Crítica</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="STANDARD">
+        <ion-label>Estándar</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="LOW">
+        <ion-label>Baja</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="warehouse-content">
+  <div class="sr-only" aria-live="polite">
+    {{ packageService.liveAnnouncement() }}
+  </div>
+
+  <div class="workspace-shell">
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-card__label">Total cinta</span>
+        <strong class="kpi-card__value">{{ packageService.metrics().total }}</strong>
+      </div>
+      <div class="kpi-card kpi-card--transit">
+        <span class="kpi-card__label">En tránsito</span>
+        <strong class="kpi-card__value">{{ packageService.metrics().inTransit }}</strong>
+      </div>
+      <div class="kpi-card kpi-card--inspected">
+        <span class="kpi-card__label">Inspeccionados</span>
+        <strong class="kpi-card__value">{{ packageService.metrics().inspected }}</strong>
+      </div>
+      <div class="kpi-card kpi-card--rejected">
+        <span class="kpi-card__label">Rechazados</span>
+        <strong class="kpi-card__value">{{ packageService.metrics().rejected }}</strong>
+      </div>
+    </section>
+
+    <section class="search-panel">
+      <ion-searchbar
+        placeholder="Buscar por código (ej. LTK-4821-ES) o hub..."
+        [debounce]="150"
+        [value]="packageService.searchQuery()"
+        (ionInput)="onSearchInput($event)"
+        class="tracking-searchbar"
+      ></ion-searchbar>
+
+      <div class="results-bar">
+        <span>
+          Mostrando <strong>{{ packageService.filteredPackages().length }}</strong> de
+          <strong>{{ packageService.metrics().total }}</strong> bultos
+        </span>
+        @if (packageService.searchQuery() || packageService.priorityFilter() !== 'ALL') {
+          <ion-button fill="clear" size="small" (click)="packageService.resetFilters()">
+            Limpiar filtros
+          </ion-button>
+        }
+      </div>
+    </section>
+
+    <ion-list lines="none" class="package-list">
+      @for (pkg of packageService.filteredPackages(); track pkg.id) {
+        <ion-item-sliding #slidingItem class="package-sliding-item">
+          <ion-item class="package-item">
+            <app-package-card
+              [pkg]="pkg"
+              (statusChange)="onStatusChange($event)"
+            ></app-package-card>
+          </ion-item>
+
+          <ion-item-options side="end">
+            <ion-item-option
+              color="success"
+              (click)="onSlideStatus(pkg.id, 'INSPECTED', slidingItem)"
+            >
+              Inspeccionado
+            </ion-item-option>
+            <ion-item-option
+              color="danger"
+              (click)="onSlideStatus(pkg.id, 'REJECTED', slidingItem)"
+            >
+              Rechazado
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+      } @empty {
+        <div class="empty-state">
+          <ion-icon name="search-outline" aria-hidden="true" class="empty-state__icon"></ion-icon>
+          <p class="empty-state__title">Sin paquetes coincidentes en cinta</p>
+          <p class="empty-state__desc">
+            No se encontraron bultos para el código o filtro de prioridad seleccionado.
+          </p>
+          <ion-button fill="solid" color="primary" (click)="packageService.resetFilters()">
+            <ion-icon name="refresh-outline" slot="start" aria-hidden="true"></ion-icon>
+            Restablecer vista
+          </ion-button>
+        </div>
+      }
+    </ion-list>
+  </div>
+</ion-content>

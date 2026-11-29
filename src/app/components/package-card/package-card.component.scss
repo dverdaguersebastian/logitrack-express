@@ -1,0 +1,139 @@
+.pkg-card {
+  width: 100%;
+  background: #111c33;
+  border: 1px solid #263554;
+  border-left: 5px solid #f59e0b;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #f8fafc;
+}
+
+.pkg-card--transit {
+  border-left-color: #f59e0b;
+}
+
+.pkg-card--inspected {
+  border-left-color: #10b981;
+}
+
+.pkg-card--rejected {
+  border-left-color: #ef4444;
+}
+
+.pkg-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pkg-card__code-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pkg-card__icon {
+  font-size: 1.15rem;
+  color: #38bdf8;
+}
+
+.pkg-card__code {
+  font-family: 'Cascadia Code', Consolas, monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #f8fafc;
+}
+
+.pkg-card__badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pkg-badge {
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  --background: #64748b;
+  --color: #ffffff;
+}
+
+/* Pre-WCAG contrast deliberately imperfect for Lighthouse Task 4 before-audit */
+.pkg-badge--critical {
+  --background: #ef4444;
+  --color: #ffffff;
+}
+
+.pkg-badge--standard {
+  --background: #0284c7;
+  --color: #ffffff;
+}
+
+.pkg-badge--low {
+  --background: #64748b;
+  --color: #ffffff;
+}
+
+.pkg-badge--status-transit {
+  --background: #d97706;
+  --color: #ffffff;
+}
+
+.pkg-badge--status-inspected {
+  --background: #10b981;
+  --color: #ffffff;
+}
+
+.pkg-badge--status-rejected {
+  --background: #dc2626;
+  --color: #ffffff;
+}
+
+.pkg-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.pkg-card__alert {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.pkg-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.action-btn {
+  --border-radius: 8px;
+}
+
+.action-btn--inspect {
+  --background: #10b981;
+  --color: #ffffff;
+}
+
+.action-btn--reject {
+  --background: #ef4444;
+  --color: #ffffff;
+}
